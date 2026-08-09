@@ -1,0 +1,222 @@
+version: "4.1"
+name: empty_project_led
+type: ARM
+deviceName: null
+packDir: null
+srcDirs: []
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders:
+    - name: Source
+      files:
+        - path: ../../../source/ti/driverlib/dl_adc12.c
+        - path: ../../../source/ti/driverlib/dl_aes.c
+        - path: ../../../source/ti/driverlib/dl_aesadv.c
+        - path: ../../../source/ti/driverlib/dl_common.c
+        - path: ../../../source/ti/driverlib/dl_crc.c
+        - path: ../../../source/ti/driverlib/dl_crcp.c
+        - path: ../../../source/ti/driverlib/dl_dac12.c
+        - path: ../../../source/ti/driverlib/dl_dma.c
+        - path: ../../../source/ti/driverlib/dl_flashctl.c
+        - path: ../../../source/ti/driverlib/dl_i2c.c
+        - path: ../../../source/ti/driverlib/dl_keystorectl.c
+        - path: ../../../source/ti/driverlib/dl_lcd.c
+        - path: ../../../source/ti/driverlib/dl_lfss.c
+        - path: ../../../source/ti/driverlib/dl_mathacl.c
+        - path: ../../../source/ti/driverlib/dl_mcan.c
+        - path: ../../../source/ti/driverlib/dl_opa.c
+        - path: ../../../source/ti/driverlib/dl_rtc_common.c
+        - path: ../../../source/ti/driverlib/dl_spi.c
+        - path: ../../../source/ti/driverlib/dl_timer.c
+        - path: ../../../source/ti/driverlib/dl_trng.c
+        - path: ../../../source/ti/driverlib/dl_uart.c
+        - path: ../../../source/ti/driverlib/dl_vref.c
+        - path: ../../../source/ti/driverlib/m0p/dl_interrupt.c
+        - path: ../../../source/ti/driverlib/m0p/sysctl/dl_sysctl_mspm0g1x0x_g3x0x.c
+        - path: ../../../source/ti/driverlib/m0p/sysctl/dl_sysctl_mspm0g1x0x_g3x0x.h
+      folders: []
+    - name: User
+      files:
+        - path: ../main.c
+        - path: ../ncontroller.syscfg
+        - path: ../ti_msp_dl_config.c
+        - path: ../ti_msp_dl_config.h
+        - path: startup_mspm0g350x_uvision.s
+      folders: []
+    - name: Hardware
+      files:
+        - path: Hardware/OLED/bmp.h
+        - path: Hardware/OLED/oled.c
+        - path: Hardware/OLED/oled.h
+        - path: Hardware/OLED/oledfont.h
+        - path: Hardware/board.c
+        - path: Hardware/board.h
+        - path: Hardware/Motor.c
+        - path: Hardware/Motor.h
+        - path: Hardware/increpid.c
+        - path: Hardware/increpid.h
+        - path: Hardware/Pluse.c
+        - path: Hardware/引脚.txt
+        - path: Hardware/tracking.c
+        - path: Hardware/tracking.h
+        - path: Hardware/step_motor.c
+        - path: Hardware/step_motor.h
+        - path: haha.txt
+        - path: haha1.txt
+        - path: 循迹速度表.txt
+      folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 2d4d5394015d86f5fa1e39282ef32b51
+targets:
+  empty_project_led:
+    cppPreprocessAttrs:
+      defineList:
+        - __MSPM0G3507__
+      incList:
+        - ../../../source/third_party/CMSIS/Core/Include
+        - ../../../source
+        - ..
+        - ../ndrivers
+        - Hardware
+        - Hardware/OLED
+        - .cmsis/include
+        - RTE/_empty_project_led
+      libList: []
+    excludeList: []
+    settings:
+      debugger: cortex-debug
+    toolchain: AC6
+    toolchainConfigMap:
+      AC6:
+        archExtensions: ""
+        cpuType: Cortex-M0+
+        floatingPointHardware: none
+        options:
+          version: 3
+          afterBuildTasks:
+            - name: "[Copy linker output for Keil User Commands]"
+              abortAfterFailed: true
+              command: mkdir ${KEIL_OUTPUT_DIR} & copy "${OutDir}\${ProjectName}.axf" "${KEIL_OUTPUT_DIR}\${KEIL_OUTPUT_NAME}.axf"
+              disable: true
+            - name: cmd.exe /C "$P../../../tools/keil/gentxt.bat '$P' ncontroller"
+              abortAfterFailed: true
+              command: cmd.exe /C "$P../../../tools/keil/gentxt.bat '$P' ncontroller"
+              disable: true
+          asm-compiler:
+            $use: asm-auto
+            defines: []
+            misc-controls: ""
+          beforeBuildTasks:
+            - name: cmd.exe /C "$P../../../tools/keil/syscfg.bat '$P' ncontroller.syscfg"
+              abortAfterFailed: true
+              command: cmd.exe /C "$P../../../tools/keil/syscfg.bat '$P' ncontroller.syscfg"
+              disable: false
+              stopBuildAfterFailed: true
+          c/cpp-compiler:
+            language-c: c99
+            language-cpp: c++11
+            link-time-optimization: false
+            one-elf-section-per-function: true
+            optimization: level-1
+            short-enums#wchar: true
+            warnings: ac5-like-warnings
+          global:
+            output-debug-info: enable
+            use-microLIB: false
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            misc-controls: --diag_suppress=L6329
+            output-format: elf
+            ro-base: "0x00000000"
+            rw-base: "0x20000000"
+            xo-base: ""
+        scatterFilePath: mspm0g3507.sct
+        storageLayout:
+          RAM:
+            - id: 1
+              isChecked: false
+              mem:
+                size: "0x8000"
+                startAddr: "0x20200000"
+              noInit: false
+              tag: RAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x8000"
+                startAddr: "0x20300000"
+              noInit: false
+              tag: RAM
+            - id: 3
+              isChecked: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              noInit: false
+              tag: RAM
+            - id: 1
+              isChecked: true
+              mem:
+                size: "0x8000"
+                startAddr: "0x20000000"
+              noInit: false
+              tag: IRAM
+            - id: 2
+              isChecked: false
+              mem:
+                size: "0x8000"
+                startAddr: "0x20100000"
+              noInit: false
+              tag: IRAM
+          ROM:
+            - id: 1
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 3
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x0"
+                startAddr: "0x0"
+              tag: ROM
+            - id: 1
+              isChecked: true
+              isStartup: true
+              mem:
+                size: "0x20000"
+                startAddr: "0x0"
+              tag: IROM
+            - id: 2
+              isChecked: false
+              isStartup: false
+              mem:
+                size: "0x20000"
+                startAddr: "0x400000"
+              tag: IROM
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink

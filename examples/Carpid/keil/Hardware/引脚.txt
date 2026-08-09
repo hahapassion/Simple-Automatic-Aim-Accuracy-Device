@@ -1,0 +1,458 @@
+板子上的按键：PB21---N
+按键：PA28---mode		PA31---number
+蜂鸣器：PB20
+
+串口3 ：RX：PA13，TX：PA14
+
+OLED	 SDA PA0		SCL	PA0
+
+STEP_MOTOR
+UP		PB3
+DOWN	PB20
+
+DIR 	A	PA8		B	PA27
+
+laser 	PB16	
+
+PWMA	PB17	PWMB    PB15
+AIN1	PA12	BIN1	PA15
+AIN2	PA22    BIN2	PA18
+E1A		PA24    E2A	    PB6
+E1B		PA17    E2B		PB0
+
+left1	PB13
+left2	PB12
+left3	PB1
+left4	PB4
+right4	PB2
+right3	PB9
+right2	PB24
+right1	PB8
+
+
+		X_PWM = Calculate_target(-50);
+		Y_PWM = Calculate_target(+50);  // 保持R_PWM为0，只看水平方向
+		Set_PWM(X_PWM, Y_PWM); // PWM波驱动步进电机
+ 
+ 
+ //		static uint16_t mode3_timer = 0;  // 静态变量，保持计数值		
+//	
+//	 // 每次进入mode3时计数（假设tracking()函数每20ms调用一次）
+//   mode3_timer++;
+//        
+//   // 2秒 = 2000ms，如果tracking()每20ms调用一次，则需要100次
+//	 if(mode3_timer >= 90) // 2000ms / 20ms = 100
+//    {
+//       laser_ON;
+//    }
+ 
+	   if (Left1!=0&&Left2!=0&&Left3!=0)
+	   {
+		   mode=2;
+			 count++;
+	   }
+	   else if (Left1!=0)
+	   {
+		   left=41;
+		   right=46;
+	   }
+	   else if (Right1!=0)
+	   {
+		   left=46;
+		   right=41;
+		}
+	   else if(Left2!=0)
+	   {
+		   left=46;
+		   right=50;
+	   }	 
+	   else if(Right2!=0)
+	   {
+		   left=50;
+		   right=46;
+	   }	
+	   else if(Left3!=0)
+	   {
+		   left=40;
+		   right=43;
+	   }
+	   else if(Right3!=0)
+	   {
+		   left=43;
+		   right=40;
+	   }
+	   else if(Right4!=0&&Left4!=0)
+	   {
+		   left=40;
+		   right=40;
+	   }
+	   else if(Right4!=0)
+	   {
+		   left=42;
+		   right=40;
+	   }
+	   else if(Left4!=0)
+	   {
+		   left=40;
+		   right=42;
+	   }	      
+		increment_PID(left,right);
+	} 
+ 
+ 
+			if(cx>123)
+			{
+				Motor_down(64000); 
+			}
+			else if(cx-120>20)
+			{
+				Motor_down(128000); 					//down	
+			}
+			else if(cx-120>10)
+			{
+				Motor_up(140000); 				//
+			}
+			else if(cx < 117)
+			{
+				Motor_down(-64000);				
+			}
+			else if(120-cx>20)
+			{
+				Motor_down(-128000); 				//			
+			}
+			else if(120-cx>10)
+			{
+				Motor_up(-140000); 				
+			}
+			else
+			{
+				mode1=1;
+				Motor_down(0);
+			}
+			if(cy>123)
+			{
+				Motor_up(-64000);				
+			}
+			else if(cy-120>20)
+			{
+				Motor_up(-128000); 			//down			
+			}
+			else if(cy-120>10)
+			{
+				Motor_down(-140000); 			//down		
+			}
+			else if(cy < 117)
+			{
+				Motor_up(64000);					
+			}
+			else if(120-cy>20)
+			{
+				Motor_up(128000); 			//down	
+			}
+			else if(120-cy>10)
+			{
+				Motor_down(140000); 				
+			}
+			else
+			{
+				mode2=1;
+				Motor_up(0);
+			} 
+ 
+ 
+			if(cx>125)
+			{
+				Motor_down(64000); 
+			}
+			else if(cx-120>20)
+			{
+				Motor_down(128000); 					//down	
+			}
+			else if(cx-120>10)
+			{
+				Motor_down(180000); 				//
+			}
+			else if(cx < 115)
+			{
+				Motor_down(-64000);				
+			}
+			else if(120-cx>20)
+			{
+				Motor_down(-128000); 				//			
+			}
+			else if(120-cx>10)
+			{
+				Motor_down(-180000); 				
+			}
+			else
+			{
+				mode1=1;
+				Motor_down(0);
+			}
+			if(cy>125)
+			{
+				Motor_up(-64000);				
+			}
+			else if(cy-120>20)
+			{
+				Motor_down(-128000); 			//down			
+			}
+			else if(cy-120>10)
+			{
+				Motor_down(-180000); 			//down		
+			}
+			else if(cy < 115)
+			{
+				Motor_up(64000);					
+			}
+			else if(120-cy>20)
+			{
+				Motor_down(128000); 			//down	
+			}
+			else if(120-cy>10)
+			{
+				Motor_up(180000); 				
+			}
+			else
+			{
+				mode2=1;
+				Motor_up(0);
+			}
+
+ 
+ 
+	else if(mode==3)
+	{
+		if(cx>122)
+		{
+			Motor_down(64000);
+			
+			if(cx-120<20)
+			{
+				Motor_down(128000);			
+			}
+			else if(cx-120<10)
+			{
+				Motor_down(256000);		
+			}
+			else if(cx-120<5)
+			{
+				Motor_down(512000);		
+			}
+		}
+		else if(cx < 122)
+		{  
+			Motor_down(-64000);
+			
+			if(120-cx<20)
+			{
+				Motor_down(-128000);			
+			}
+			else if(120-cx<10)
+			{
+				Motor_down(-256000);			
+			}
+			else if(120-cx<5)
+			{
+				Motor_down(-512000);			
+			}
+		}
+		else
+		{
+			mode1=1;
+			Motor_down(0);
+		}
+		if(cy>122)
+		{
+			Motor_up(-64000);
+			
+			if(cy-120<20)
+			{
+				Motor_down(-128000);			
+			}
+			else if(cy-120<10)
+			{
+				Motor_down(-256000);
+			}
+			else if(cy-120<5)
+			{
+				Motor_down(-512000);
+			}
+		}
+		else if(cy < 122)
+		{
+			Motor_up(64000);
+			
+			if(120-cy<20)
+			{
+				Motor_down(128000);			
+			}
+			else if(120-cy<10)
+			{
+				Motor_down(256000);			
+			}
+			else if(120-cy<5)
+			{
+				Motor_down(512000);			
+			}
+		}
+		else
+		{
+			mode2=1;
+			Motor_up(0);
+		}
+		if(mode1==1&&mode2==1)
+		{
+			mode=4;
+		}
+		else if(mode==4)
+		{
+			Motor_down(0);
+			 Motor_up(0);
+		}
+	}
+ 
+ 
+ 
+	if(mode1==1&&mode2==1)
+		{
+		mode=4;
+		}
+	}
+	else if(mode==4)
+	{
+		Motor_down(0);
+		Motor_up(0);
+	}
+	else if(mode==5)
+	{
+		if(cx>148)
+		{
+			Motor_down(64000);
+		}
+		else if(cx < 142)
+		{
+			Motor_down(-64000);
+		}
+		else
+		{
+			Motor_down(0);
+		}
+		if(cy>143)
+		{
+			Motor_up(-64000);
+		}
+		else if(cy < 139)
+		{
+			Motor_up(64000);
+		}
+		else
+		{
+			Motor_up(0);
+		}
+		if((cx<148&&cx > 142)&&(cy<149&&cy > 143))
+		{
+			mode=4;
+		}
+
+ 
+  
+        if (Serial_RxFlag == 0 && Serial_RxData == 0xA5) // 如果当前状态为0且接收到的数据为0xA5
+        {
+            Serial_RxFlag = 1;           // 将状态设置为1 表述数据开始
+			buffer[RxData_Cnt++]=Serial_RxData;
+        }
+         else if(Serial_RxFlag==1&&Serial_RxData==0xA6)  //如果接受的是角度
+        {
+            Serial_RxFlag=2;
+			buffer[RxData_Cnt++]=Serial_RxData;
+        }
+        else if(Serial_RxFlag==2)  //接收9个数据  角度
+        {
+			buffer[RxData_Cnt++]=Serial_RxData;
+			if(Serial_RxData == 0x5B)  // 如果接收到的数据为0x5B
+			{
+				Serial_RxFlag = 3;                 // 将状态设置为3
+			}
+        }
+		// 如果接收到的数据为0x5B且当前状态为3
+		if(Serial_RxData == 0x5B && Serial_RxFlag == 3)
+		{
+			cx = buffer[2];
+			cy = buffer[3];
+			Serial_RxFlag = 0;
+			RxData_Cnt = 0;
+		}
+
+
+	if(mode==0)
+	{
+		Motor_speed(0,0);
+	}
+	else if(mode==1)
+	{
+	   if (Left1!=0&&Left2!=0&&Left3!=0)
+	   {
+		   mode=2;
+			 count++;
+			 if(count/4*number==0)
+			 {
+					mode=1;
+			 }
+	   }
+	   else if (Left1!=0)
+	   {
+		   left=41;
+		   right=45;
+	   }
+	   else if (Right1!=0)
+	   {
+		   left=45;
+		   right=41;
+		}
+	   else if(Left2!=0)
+	   {
+		   left=47;
+		   right=50;
+	   }	 
+	   else if(Right2!=0)
+	   {
+		   left=50;
+		   right=47;
+	   }	
+	   else if(Left3!=0)
+	   {
+		   left=40;
+		   right=43;
+	   }
+	   else if(Right3!=0)
+	   {
+		   left=43;
+		   right=40;
+	   }
+	   else if(Right4!=0&&Left4!=0)
+	   {
+		   left=40;
+		   right=40;
+	   }
+	   else if(Right4!=0)
+	   {
+		   left=42;
+		   right=40;
+	   }
+	   else if(Left4!=0)
+	   {
+		   left=40;
+		   right=42;
+	   }	      
+		increment_PID(left,right);
+	}
+	else if(mode==2)
+	{
+		increment_PID(-20,40);
+	}
+
+
+
+
+

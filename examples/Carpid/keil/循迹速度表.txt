@@ -1,0 +1,62 @@
+	else if(mode==1&&N!=0)
+	{
+		
+		 if(count>=4*number)
+		 {
+			 increment_PID(0,0);
+			 Motor_speed(0,0);
+			 delay_ms(1000);
+			 mode=0;
+		 }		
+	   if (Left1!=0&&Left2!=0&&Left3!=0)
+	   {
+		   mode=2;
+			 count++;
+	   }
+	   else if (Left1!=0)
+	   {
+		   left=38;
+		   right=45;
+	   }
+	   else if (Right1!=0)
+	   {
+		   left=44;
+		   right=38;
+		}
+	   else if(Left2!=0)
+	   {
+		   left=39;		
+		   right=44;		//+1
+	   }	 
+	   else if(Right2!=0)
+	   {
+		   left=43;			
+		   right=39;
+	   }	
+	   else if(Left3!=0)
+	   {
+		   left=40;			
+		   right=43;			//+1
+	   }
+	   else if(Right3!=0)
+	   {
+		   left=42;
+		   right=40;
+	   }
+	   else if(Right4!=0&&Left4!=0)
+	   {
+		   left=40;
+		   right=40;
+	   }
+	   else if(Right4!=0)
+	   {
+		   left=41;
+		   right=40;
+	   }
+	   else if(Left4!=0)
+	   {
+		   left=40;
+		   right=41;
+	   }	      
+		increment_PID(left,right);
+	}

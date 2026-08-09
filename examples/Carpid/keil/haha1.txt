@@ -1,0 +1,221 @@
+#include "tracking.h"
+#include "board.h"
+
+
+uint16_t left,right;
+uint8_t mode,mode1,mode2;
+
+uint16_t count=0;
+
+extern uint16_t cnt2;
+extern uint16_t cx,cy;
+
+extern uint16_t number,flag;
+
+extern uint8_t du_up,du_down,N,mode_identify;
+
+uint8_t count_flag = 0; // 添加计数标志位
+
+void tracking()
+{
+	if(mode==0)
+	{
+		Motor_speed(0,0);
+		increment_PID(0,0);
+	}
+	else if(mode==1&&N!=0)
+	{
+		
+		 if(count>=4*number)
+		 {
+			 increment_PID(0,0);
+			 Motor_speed(0,0);
+			 delay_ms(1000);
+			 mode=0;
+		 }		
+	   if (Left1!=0&&Left2!=0&&Left3!=0)
+	   {
+		   mode=2;
+			 count++;
+	   }
+	   else if (Left1!=0)
+	   {
+		   left=38;
+		   right=45;
+	   }
+	   else if (Right1!=0)
+	   {
+		   left=44;
+		   right=38;
+		}
+	   else if(Left2!=0)
+	   {
+		   left=39;		
+		   right=44;		//+1
+	   }	 
+	   else if(Right2!=0)
+	   {
+		   left=43;			
+		   right=39;
+	   }	
+	   else if(Left3!=0)
+	   {
+		   left=40;			
+		   right=43;			//+1
+	   }
+	   else if(Right3!=0)
+	   {
+		   left=42;
+		   right=40;
+	   }
+	   else if(Right4!=0&&Left4!=0)
+	   {
+		   left=40;
+		   right=40;
+	   }
+	   else if(Right4!=0)
+	   {
+		   left=41;
+		   right=40;
+	   }
+	   else if(Left4!=0)
+	   {
+		   left=40;
+		   right=41;
+	   }	      
+		increment_PID(left,right);
+	}
+	else if(mode==2&&N!=0)
+	{	
+
+	  increment_PID(-20,40);
+
+
+	}
+
+	else if(mode==3&&N!=0)
+	{
+		if(cx>123)
+		{
+			Motor_down(64000); 
+		}
+		else if(cx < 117)
+		{
+			Motor_down(-64000);
+		}
+		else
+		{
+			mode1=1;
+			Motor_down(0);
+		}
+		if(cy>123)
+		{
+			Motor_up(-64000);
+		}
+		else if(cy < 117)
+		{
+			Motor_up(64000);
+		}
+		else
+		{
+			mode2=1;
+			Motor_up(0);
+		}
+		if(mode1==1&&mode2==1)
+		{
+			mode=4;
+		}
+	}
+	else if(mode==4&&N!=0)
+	{
+		Motor_down(0);
+		Motor_up(0);
+		laser_ON;
+	}	
+	else if(mode==5)
+	{ 
+
+		if(cx==0&&number==0)
+		{
+			Motor_down(12000);
+		}
+		else if(cx==0&&number==1)
+		{
+			Motor_down(-12000);
+		}	
+		else 
+		{
+			if(cx-125>20)
+			{
+				Motor_down(80000); 					//down	
+			}
+			else if(cx-125>10)
+			{
+				Motor_down(160000); 					//down	
+			}
+			else if(cx-125>5)
+			{
+				Motor_up(185000); 				//
+			}
+			else if(125-cx>20)
+			{
+				Motor_down(-80000); 				//			
+			}
+			else if(125-cx>10)
+			{
+				Motor_down(-160000); 				//			
+			}
+			else if(125-cx> 5)
+			{
+				Motor_up(-185000); 				
+			}
+			else
+			{
+				mode1=1;
+				Motor_down(0);
+			}
+			if(cy>123)
+			{
+				Motor_up(-64000);				
+			}
+			else if(cy-120>20)
+			{
+				Motor_up(-128000); 			//down			
+			}
+			else if(cy-120>5)
+			{
+				Motor_down(-140000); 			//down		
+			}
+			else if(cy < 117)
+			{
+				Motor_up(64000);					
+			}
+			else if(120-cy>20)
+			{
+				Motor_up(128000); 			//down	
+			}
+			else if(120-cy>5)
+			{
+				Motor_down(140000); 				
+			} 
+			else
+			{
+				mode2=1;
+				Motor_up(0);
+			}
+//			if(cx>125&&cx<115&&cy>125&&cy <115)
+			if(mode1==1&&mode2==1)
+			{
+				N=1;
+				mode=4;
+			}
+		}
+	}
+	else if(mode==6)
+	{
+		mode=1;
+		mode=5;
+	}
+	
+}
+
